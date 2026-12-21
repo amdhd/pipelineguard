@@ -26,9 +26,9 @@ jobs:
     name: Terraform (fmt · validate · tflint)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: hashicorp/setup-terraform@v4
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4
         with:
           terraform_version: "1.15.8"
 
@@ -48,7 +48,7 @@ jobs:
       - name: Pipeline IAM regressions (mock provider; no AWS calls)
         run: terraform -chdir=infra/layer2_ephemeral test -filter=tests/pipeline_iam.tftest.hcl
 
-      - uses: terraform-linters/setup-tflint@v6
+      - uses: terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337 # v6
         with:
           tflint_version: v0.64.0
 
@@ -64,7 +64,7 @@ jobs:
     name: Checkov (IaC static analysis)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       # Mirrors the pipeline's security gate: HIGH/CRITICAL misconfigurations
       # fail the check. The repo is hardened to 0 findings (see #4), so this
@@ -87,9 +87,9 @@ jobs:
     name: Gate handlers (pytest)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.12"
 
@@ -132,9 +132,9 @@ jobs:
     name: App (build · test)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "24"
           cache: npm
@@ -169,7 +169,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Build with fresh base images
         run: docker build --pull --no-cache -t pipelineguard-app:ci app
       - name: Verify patched Node 24 runtime
@@ -196,7 +196,7 @@ jobs:
     name: Workflows + scripts (actionlint · shellcheck)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       # actionlint over the workflow YAML, so a malformed `on:` or step breaks
       # the PR, not a live dispatch. Downloaded pinned -- a linter release is
@@ -242,7 +242,7 @@ jobs:
     name: Secrets (gitleaks)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           # Full history: the scan below is a *history* scan, so a shallow
           # clone would silently scan almost nothing and pass.
